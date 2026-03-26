@@ -1,0 +1,27 @@
+services:
+
+  # ── Navegador ─────────────────────────────────────────────────────────────
+  chrome:
+    image: selenium/standalone-chrome:latest
+    shm_size: '2gb'                     # evita crashes por falta de memoria compartida
+    environment:
+      - SE_NODE_MAX_SESSIONS=3          # un slot por escenario (ejecución paralela)
+      - SE_NODE_SESSION_TIMEOUT=300
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4444/wd/hub/status"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  # ── Suite de tests ────────────────────────────────────────────────────────
+  tests:
+    build: .
+    depends_on:
+      chrome:
+        condition: service_healthy      # espera a que el Grid esté listo
+    volumes:
+      - ./target/site/serenity:/app/target/site/serenity
+    environment:
+      # Conecta Serenity al Grid de Chrome vía WebDriver remoto
+      - JAVA_TOOL_OPTIONS=-Xmx1500m -Dwebdriver.driver=remote -Dwebdriver.remote.url=http://chrome:4444/wd/hub

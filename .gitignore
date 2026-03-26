@@ -1,0 +1,29 @@
+# ── Build ─────────────────────────────────────────────────────────────────────
+build/
+target/
+out/
+.gradle/
+
+# ── IntelliJ IDEA ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ── Serenity reports ──────────────────────────────────────────────────────────
+# Los reportes se generan en cada ejecución, no se versiona
+target/site/serenity/
+
+# ── Archivos temporales de test ───────────────────────────────────────────────
+booking_doc_*.txt
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Gradle wrapper jar (opcional — algunos equipos sí lo commitean) ───────────
+# gradle/wrapper/gradle-wrapper.jar
